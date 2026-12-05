@@ -45,6 +45,8 @@
     <form method="post" action="{% url 'logout' %}" style="margin:0">{% csrf_token %}
       <button class="btn-sm btn-ghost btn" style="margin:0;width:auto;padding:6px 10px">Keluar</button>
     </form>
+  {% else %}
+    <a href="{% url 'login' %}" style="font-size:13px">Masuk Pemilik</a>
   {% endif %}
 </header>
 <main>
