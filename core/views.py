@@ -48,6 +48,33 @@ def home(request):
     return render(request, "core/home.html", {"form": form, "qris_url": settings.QRIS_IMAGE_URL})
 
 
+def member_register(request):
+    """Pelanggan mendaftar sebagai member (tanpa login)."""
+    from .forms import MemberRegisterForm
+
+    if request.method == "POST":
+        form = MemberRegisterForm(request.POST)
+        if form.is_valid():
+            phone = form.cleaned_data["phone"].strip()
+            customer, created = Customer.objects.get_or_create(
+                phone=phone,
+                defaults={"name": form.cleaned_data["name"]},
+            )
+            customer.name = form.cleaned_data["name"]
+            if form.cleaned_data.get("address"):
+                customer.address = form.cleaned_data["address"]
+            if not customer.is_member:
+                customer.is_member = True
+                customer.member_since = timezone.now()
+            customer.save()
+            if created or customer.member_since:
+                messages.success(request, "Pendaftaran member berhasil. Gunakan No. HP ini saat memesan.")
+            return redirect("member_register")
+    else:
+        form = MemberRegisterForm()
+    return render(request, "core/member_register.html", {"form": form})
+
+
 def order_detail_public(request, code):
     """Pelanggan melacak status cucian dengan kode pesanan."""
     order = get_object_or_404(Order, code=code)

@@ -1,6 +1,12 @@
 from django import forms
 
-from .models import Order, Promo, Service
+from .models import Customer, Order, Promo, Service
+
+
+class MemberRegisterForm(forms.Form):
+    name = forms.CharField(label="Nama lengkap", max_length=100)
+    phone = forms.CharField(label="No. HP (untuk login member)", max_length=20)
+    address = forms.CharField(label="Alamat", required=False, widget=forms.Textarea(attrs={"rows": 2}))
 
 
 class OrderForm(forms.Form):
@@ -23,3 +29,13 @@ class OrderForm(forms.Form):
         if not promo.is_usable():
             raise forms.ValidationError("Kode promo sudah tidak berlaku atau kuota habis.")
         return promo
+
+    def clean(self):
+        cleaned = super().clean()
+        promo = cleaned.get("promo_code")
+        phone = (cleaned.get("phone") or "").strip()
+        if promo and promo.member_only:
+            is_member = Customer.objects.filter(phone=phone, is_member=True).exists()
+            if not is_member:
+                self.add_error("promo_code", "Promo ini khusus member. Daftar member terlebih dahulu.")
+        return cleaned

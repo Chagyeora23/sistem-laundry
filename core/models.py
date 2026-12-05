@@ -19,10 +19,13 @@ class Customer(models.Model):
     name = models.CharField(max_length=100)
     phone = models.CharField(max_length=20, unique=True)
     address = models.TextField(blank=True)
+    is_member = models.BooleanField(default=False)
+    member_since = models.DateTimeField(null=True, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
-        return f"{self.name} - {self.phone}"
+        label = " (member)" if self.is_member else ""
+        return f"{self.name} - {self.phone}{label}"
 
 
 class Promo(models.Model):
@@ -33,6 +36,7 @@ class Promo(models.Model):
     quota = models.PositiveIntegerField(default=100)
     used_count = models.PositiveIntegerField(default=0)
     is_active = models.BooleanField(default=True)
+    member_only = models.BooleanField(default=False, help_text="Hanya untuk member terdaftar")
 
     def __str__(self):
         return f"{self.code} (-{self.discount_percent}%)"

@@ -12,6 +12,9 @@
     <button class="btn" type="submit">{% if is_owner %}Simpan Pesanan{% else %}Kirim Pesanan{% endif %}</button>
   </form>
 </div>
+{% if not is_owner %}
+<a href="{% url 'member_register' %}" class="btn btn-ok" style="margin-top:0">⭐ Daftar Member (dapat promo khusus)</a>
+{% endif %}
 {% if not is_owner and qris_url %}
 <div class="card" style="text-align:center">
   <h2>Pembayaran QRIS</h2>

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Daftar Member{% endblock %}
+{% block content %}
+<h1>Daftar Member</h1>
+<div class="card">
+  <p class="muted">Member mendapat akses promo khusus. Cukup isi data di bawah. No. HP dipakai sebagai identitas member saat memesan.</p>
+  <form method="post">{% csrf_token %}
+    {% for field in form %}
+      <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+      {{ field }}
+      {% for e in field.errors %}<div class="err">{{ e }}</div>{% endfor %}
+    {% endfor %}
+    <button class="btn" type="submit">Daftar Sekarang</button>
+  </form>
+</div>
+<a href="{% url 'home' %}" class="btn btn-ghost">← Kembali ke Halaman Pesan</a>
+{% endblock %}
