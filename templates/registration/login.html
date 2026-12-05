@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Masuk Pemilik{% endblock %}
+{% block content %}
+<h1>Masuk Pemilik</h1>
+<div class="card">
+  <form method="post">{% csrf_token %}
+    {{ form.as_p }}
+    <button class="btn" type="submit">Masuk</button>
+  </form>
+</div>
+{% endblock %}

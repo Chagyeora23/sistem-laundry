@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Pesan Laundry{% endblock %}
+{% block content %}
+<h1>{% if is_owner %}Catat Pesanan Toko{% else %}Pesan Laundry Online{% endif %}</h1>
+<div class="card">
+  <form method="post">{% csrf_token %}
+    {% for field in form %}
+      <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+      {{ field }}
+      {% for e in field.errors %}<div class="err">{{ e }}</div>{% endfor %}
+    {% endfor %}
+    <button class="btn" type="submit">{% if is_owner %}Simpan Pesanan{% else %}Kirim Pesanan{% endif %}</button>
+  </form>
+</div>
+{% if not is_owner and qris_url %}
+<div class="card" style="text-align:center">
+  <h2>Pembayaran QRIS</h2>
+  <img src="{{ qris_url }}" alt="QRIS" style="max-width:220px;width:100%">
+  <p class="muted">Setelah bayar, kirim bukti ke WhatsApp toko.</p>
+</div>
+{% endif %}
+{% endblock %}

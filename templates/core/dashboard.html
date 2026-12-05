@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="card">
+  <div class="grid2">
+    <div class="stat"><b>Rp {{ today_income }}</b><span class="muted">Pemasukan hari ini</span></div>
+    <div class="stat"><b>{{ pending_count }}</b><span class="muted">Belum diambil</span></div>
+  </div>
+</div>
+<div class="chips">
+  <a href="{% url 'dashboard' %}" class="{% if not current_status %}active{% endif %}">Semua</a>
+  {% for value, label in statuses %}
+    <a href="?status={{ value }}" class="{% if current_status == value %}active{% endif %}">{{ label }}</a>
+  {% endfor %}
+</div>
+{% for o in orders %}
+<a href="{% url 'order_detail' o.code %}" style="text-decoration:none;color:inherit">
+<div class="card">
+  <div class="row"><b>{{ o.code }}</b><span class="badge">{{ o.get_status_display }}</span></div>
+  <div class="row"><span>{{ o.customer.name }}</span><span>Rp {{ o.total }}</span></div>
+  <div class="row"><span class="muted">{{ o.get_source_display }} · {{ o.weight_kg }} kg</span>
+    <span class="badge {{ o.payment_status }}">{{ o.get_payment_status_display }}</span></div>
+</div>
+</a>
+{% empty %}
+<p class="muted">Belum ada pesanan.</p>
+{% endfor %}
+{% endblock %}

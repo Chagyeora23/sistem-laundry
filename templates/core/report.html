@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Laporan{% endblock %}
+{% block content %}
+<h1>Laporan</h1>
+<div class="card">
+  <div class="row"><span>Pendapatan hari ini</span><b>Rp {{ today_total }}</b></div>
+  <div class="row"><span>Pendapatan {{ month_label }}</span><b>Rp {{ month_total }}</b></div>
+  <div class="row"><span>Pesanan bulan ini</span><b>{{ month_orders }}</b></div>
+</div>
+<div class="card">
+  <h2>Per Metode Bayar (bulan ini)</h2>
+  <div class="row"><span>QRIS</span><span>Rp {{ qris_total }}</span></div>
+  <div class="row"><span>Tunai</span><span>Rp {{ cash_total }}</span></div>
+</div>
+<div class="card">
+  <h2>Per Sumber Pesanan (total)</h2>
+  <div class="row"><span>Online</span><span>{{ online_count }}</span></div>
+  <div class="row"><span>Offline (toko)</span><span>{{ offline_count }}</span></div>
+</div>
+{% endblock %}

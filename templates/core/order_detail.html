@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Pesanan {{ order.code }}{% endblock %}
+{% block content %}
+<h1>Pesanan {{ order.code }}</h1>
+<div class="card">
+  <h2>Status Cucian</h2>
+  <span class="badge">{{ order.get_status_display }}</span>
+  {% if not public %}
+  <form method="post" action="{% url 'update_status' order.code %}" style="margin-top:10px">{% csrf_token %}
+    <select name="status">
+      {% for value, label in statuses %}
+        <option value="{{ value }}" {% if value == order.status %}selected{% endif %}>{{ label }}</option>
+      {% endfor %}
+    </select>
+    <button class="btn btn-ghost" type="submit">Ubah Status</button>
+  </form>
+  {% endif %}
+</div>
+<div class="card">
+  <h2>Rincian</h2>
+  <div class="row"><span>Pelanggan</span><span>{{ order.customer.name }}</span></div>
+  <div class="row"><span>Layanan</span><span>{{ order.service.name }}</span></div>
+  <div class="row"><span>Berat</span><span>{{ order.weight_kg }} kg</span></div>
+  <div class="row"><span>Subtotal</span><span>Rp {{ order.subtotal }}</span></div>
+  <div class="row"><span>Diskon {% if order.promo %}({{ order.promo.code }}){% endif %}</span><span>- Rp {{ order.discount }}</span></div>
+  <div class="row"><b>Total</b><b>Rp {{ order.total }}</b></div>
+  <div class="row"><span>Pembayaran</span><span>{{ order.get_payment_method_display }}</span></div>
+  <div class="row"><span>Status bayar</span><span class="badge {{ order.payment_status }}">{{ order.get_payment_status_display }}</span></div>
+</div>
+{% if not public and order.payment_status != "paid" %}
+<form method="post" action="{% url 'confirm_payment' order.code %}">{% csrf_token %}
+  <button class="btn btn-ok" type="submit">Konfirmasi Lunas</button>
+</form>
+{% endif %}
+{% if public and order.payment_method == "qris" and qris_url and order.payment_status != "paid" %}
+<div class="card" style="text-align:center">
+  <h2>Bayar via QRIS</h2>
+  <img src="{{ qris_url }}" alt="QRIS" style="max-width:220px;width:100%">
+  <p class="muted">Kirim bukti bayar ke toko.</p>
+</div>
+{% endif %}
+{% endblock %}
